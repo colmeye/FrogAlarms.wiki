@@ -12,7 +12,7 @@ A FrogAlarm can be created using the `create()` function. FrogAlarms start runni
 // Create
 fa.create(
     function() {
-      show_debug_message("Ribbit");
+        show_debug_message("Ribbit");
     },
     60
 );
@@ -26,7 +26,7 @@ Adding an index prevents starting duplicate alarms
 // Step
 fa.create(
     function() {
-      show_debug_message("Ribbit");
+        show_debug_message("Ribbit");
     },
     room_speed,
     "my_frog_alarm"
