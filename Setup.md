@@ -1,4 +1,9 @@
-## Setup
+## Add to project
+
+Download the latest release from the [Releases](https://github.com/colmeye/FrogAlarms/releases) tab. Drag the downloaded file into your IDE window. You can also press "Import Local Package" under the Tools Menu, and select the file.
+
+## Initialize
+
 First, you'll need to initialize the FrogAlarms. Add the following code to the `Create` event of an object.
 <br>**Note:** _The `fa` struct created here can hold many alarms_.
 ```js
