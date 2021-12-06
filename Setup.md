@@ -10,7 +10,7 @@ First, you'll need to initialize the FrogAlarms. Add the following code to the `
 // Create
 fa = new FrogAlarms();
 ```
-To count down all frog alarms that are running within the `fa` struct, call the `run()` function within the Step event.
+To count down all frog alarms that exist within the `fa` struct, call the `run()` function within the Step event.
 ```js
 // Step
 fa.run();
