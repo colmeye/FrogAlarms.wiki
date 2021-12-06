@@ -49,9 +49,11 @@ show_debug_message( fa.list() );
 ```
 
 ```js
-long_alarms = fa.list( function(alarm_idx) {
-    return (fa.get_duration(alarm_idx) > room_speed * 30) ? true : false;
-})
+long_alarms = fa.list(
+    function(alarm_idx) {
+        return (fa.get_duration(alarm_idx) > room_speed * 30) ? true : false;
+    }
+);
 show_debug_message(long_alarms);
 // Outputs an array of all existing FrogAlarms with a duration longer than 30 seconds.
 ```
