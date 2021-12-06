@@ -15,3 +15,7 @@ To count down all frog alarms that exist within the `fa` struct, call the `run()
 // Step
 fa.run();
 ```
+
+***
+
+### [Next: FrogAlarm Functions](https://github.com/colmeye/FrogAlarms/wiki/Using-FrogAlarms)
