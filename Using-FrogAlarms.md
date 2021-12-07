@@ -51,6 +51,22 @@ fa.pause(["my_frog_alarm_2", 23]);
 ```
 <br />
 
+## .resume(index)
+
+Resumes a paused alarm.
+
+| Argument | Type | Description |
+| --- | --- | --- |
+| index | String/Number or Array of String/Numbers |  |
+
+```js
+fa.resume("my_frog_alarm");
+fa.resume(["my_frog_alarm_2", 23]);
+// Resumes FrogAlarms: my_frog_alarm, my_frog_alarm_2, and 23.
+```
+<br />
+
+
 ## .remove(index)
 
 Removes the alarm from the struct.
@@ -79,21 +95,6 @@ Sets the alarm's time to the duration
 fa.restart("my_frog_alarm");
 fa.restart(["my_frog_alarm_2", 23]);
 // Restarts FrogAlarms: my_frog_alarm, my_frog_alarm_2, and 23.
-```
-<br />
-
-## .resume(index)
-
-Resumes a paused alarm.
-
-| Argument | Type | Description |
-| --- | --- | --- |
-| index | String/Number or Array of String/Numbers |  |
-
-```js
-fa.resume("my_frog_alarm");
-fa.resume(["my_frog_alarm_2", 23]);
-// Resumes FrogAlarms: my_frog_alarm, my_frog_alarm_2, and 23.
 ```
 <br />
 
