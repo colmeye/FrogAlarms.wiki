@@ -34,33 +34,11 @@ fa.create(
 
 // Outputs `Ribbit` ONCE every second.
 ```
-
-## .list(function)
-
-Returns an array of FrogAlarm indices.
-
-| Argument | Type | Description |
-| --- | --- | --- |
-| function | Function | Optional. A function that can be used to filter each FrogAlarm index before returning them. Each existing FrogAlarm index is passed as an argument to this function. If it returns true, it will be added to the output. |
-
-```js
-show_debug_message( fa.list() );
-// Outputs an array of all existing FrogAlarm indicies.
-```
-
-```js
-long_alarms = fa.list(
-    function(alarm_idx) {
-        return (fa.get_duration(alarm_idx) > room_speed * 30) ? true : false;
-    }
-);
-show_debug_message(long_alarms);
-// Outputs an array of all existing FrogAlarms with a duration longer than 30 seconds.
-```
+<br />
 
 ## .pause(index)
 
-Pauses the alarm(s).
+Pauses the alarm.
 
 | Argument | Type | Description |
 | --- | --- | --- |
@@ -71,10 +49,12 @@ fa.pause("my_frog_alarm");
 fa.pause(["my_frog_alarm_2", 23]);
 // Pauses FrogAlarms: my_frog_alarm, my_frog_alarm_2, and 23.
 ```
+<br />
 
 ## .remove(index)
 
-Removes the alarm(s) from the struct. **Note:** *FrogAlarms are auto-removed once they finish*
+Removes the alarm from the struct.
+<br />**Note:** _FrogAlarms are auto-removed once they finish_
 
 | Argument | Type | Description |
 | --- | --- | --- |
@@ -85,10 +65,11 @@ fa.remove("my_frog_alarm");
 fa.remove(["my_frog_alarm_2", 23]);
 // Removes FrogAlarms: my_frog_alarm, my_frog_alarm_2, and 23.
 ```
+<br />
 
 ## .restart(index)
 
-Set's a FrogAlarm's time to its duration
+Sets the alarm's time to the duration
 
 | Argument | Type | Description |
 | --- | --- | --- |
@@ -99,10 +80,11 @@ fa.restart("my_frog_alarm");
 fa.restart(["my_frog_alarm_2", 23]);
 // Restarts FrogAlarms: my_frog_alarm, my_frog_alarm_2, and 23.
 ```
+<br />
 
 ## .resume(index)
 
-Resumes a paused FrogAlarm.
+Resumes a paused alarm.
 
 | Argument | Type | Description |
 | --- | --- | --- |
@@ -113,42 +95,78 @@ fa.resume("my_frog_alarm");
 fa.resume(["my_frog_alarm_2", 23]);
 // Resumes FrogAlarms: my_frog_alarm, my_frog_alarm_2, and 23.
 ```
+<br />
+
+## .list(function)
+
+Returns an array of FrogAlarm indices.
+
+| Argument | Type | Description |
+| --- | --- | --- |
+| function | Function | Optional. A function for filtering alarms before they are returned. This function uses one argument. Each alarm's index will be passed into this argument. If this function returns false, list() will not include that index in the array. |
+
+```js
+show_debug_message( fa.list() );
+// Outputs an array of all existing FrogAlarm indicies.
+```
+Alarms can be filtered using the optional function argument.
+```js
+running_alarms = fa.list( function(alarm_idx) { return fa.is_running(alarm_idx) ? true : false; } );
+fa.pause(running_alarms);
+// This pauses all running alarms
+```
+<br />
 
 ## .get_time(index)
 
-Returns the current amount of time remaining in frames.
+Returns the current amount of time an alarm has remaining in frames.
 
 | Argument | Type | Description |
 | --- | --- | --- |
 | index | String/Number |  |
+<br />
 
 ## .set_time(index, time)
 
-Sets the time remaining of a FrogAlarm. If this time is greater than the alarm's duration, the duration will also be changed.
+Sets the time remaining for an alarm. If this time is greater than the alarm's duration, the duration will also be changed.
 
 | Argument | Type | Description |
 | --- | --- | --- |
 | index | String/Number |  |
+| time | Number | Time in frames. |
+<br />
 
 ## .get_duration(index)
 
-Returns the duration of the FrogAlarm in frames.
+Returns the duration of the alarm in frames.
 
 | Argument | Type | Description |
 | --- | --- | --- |
 | index | String/Number |  |
+<br />
 
 ## .set_duration(index, duration)
 
-Sets the duration of a FrogAlarm. This function will NOT adjust the FrogAlarm's time.
+Sets the duration of an alarm. This function will NOT adjust the alarm's time.
 
 | Argument | Type | Description |
 | --- | --- | --- |
 | index | String/Number |  |
+| duration | Number | Time in frames. |
+<br />
 
 ## .is_running(index)
 
-Returns true if an alarm is running, or false if it is paused.
+Returns true if the alarm is running. Returns false if the alarm is paused or does not exist.
+
+| Argument | Type | Description |
+| --- | --- | --- |
+| index | String/Number |  |
+<br />
+
+## .exists(index)
+
+Returns true if the alarm exists, false if it does not.
 
 | Argument | Type | Description |
 | --- | --- | --- |
