@@ -112,7 +112,7 @@ show_debug_message( fa.list() );
 ```
 Alarms can be filtered using the optional function argument.
 ```js
-short_alarms = fa.list( function(alarm_idx) { return fa.get_time(alarm_idx) < 60 ? true : false; } );
+short_alarms = fa.list( function(alarm_idx) { return fa.get_time(alarm_idx) < 60; } );
 fa.pause(short_alarms);
 // This pauses all alarms with less than 60 frames remaining
 ```
